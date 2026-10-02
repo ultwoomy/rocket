@@ -72,19 +72,6 @@ offset_top = 100.0
 offset_right = 1180.0
 offset_bottom = 1780.0
 
-[node name="OhzeroButton" type="TextureButton" parent="Scrollable/Content" unique_id=2129415049]
-layout_mode = 0
-offset_left = 216.0
-offset_top = 211.0
-offset_right = 280.0
-offset_bottom = 275.0
-scale = Vector2(2, 2)
-texture_normal = ExtResource("4_frkhe")
-texture_pressed = ExtResource("5_1p5hy")
-texture_hover = ExtResource("5_1p5hy")
-texture_disabled = ExtResource("4_frkhe")
-texture_focused = ExtResource("5_1p5hy")
-
 [node name="ShipLayers" type="Control" parent="Scrollable/Content" unique_id=603215451 node_paths=PackedStringArray("node_offset")]
 anchors_preset = 0
 script = ExtResource("6_grg3l")
@@ -173,7 +160,37 @@ text = "Exit"
 position = Vector2(640, 360)
 script = ExtResource("14_jkdf5")
 
-[connection signal="pressed" from="Scrollable/Content/OhzeroButton" to="Scrollable" method="_on_ohzero_button_pressed"]
+[node name="Ohzero" type="Control" parent="." unique_id=310101629]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="OhzeroButton" type="TextureButton" parent="Ohzero" unique_id=2129415049]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("4_frkhe")
+texture_pressed = ExtResource("5_1p5hy")
+texture_hover = ExtResource("5_1p5hy")
+texture_disabled = ExtResource("4_frkhe")
+texture_focused = ExtResource("5_1p5hy")
+
+[node name="Panel" type="Panel" parent="Ohzero" unique_id=1491944622]
+layout_mode = 0
+offset_right = 426.0
+offset_bottom = 129.0
+
+[node name="Label" type="Label" parent="Ohzero/Panel" unique_id=1381380088]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 3.0
+offset_right = 423.0
+offset_bottom = 130.0
+text = "Hey! Manager! Over here!"
+autowrap_mode = 2
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="SettingsPanel/ExitButton" to="SettingsPanel" method="_on_exit_pressed"]
+[connection signal="pressed" from="Ohzero/OhzeroButton" to="Scrollable" method="_on_ohzero_button_pressed"]
