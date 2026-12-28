@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bkt0av1pma6ci" path="res://Sprites/settingsicon.png" id="8_2w5on"]
 [ext_resource type="Texture2D" uid="uid://d3v0t2uaquknw" path="res://Sprites/settingsicon2.png" id="9_346fj"]
 [ext_resource type="Script" uid="uid://d7awd15ul5ye" path="res://Scripts/MainSettingsPanel.gd" id="10_0sclb"]
+[ext_resource type="Script" uid="uid://b3pt1i0vg4fdo" path="res://Scripts/Main/OhzeroButton.gd" id="13_wsu2k"]
 [ext_resource type="Script" uid="uid://b42k2naweakb1" path="res://Scripts/Camera/CameraManager.gd" id="14_jkdf5"]
 
 [sub_resource type="Gradient" id="Gradient_xe66m"]
@@ -32,6 +33,9 @@ texture_margin_top = 12.0
 bg_color = Color(0, 0, 0, 0.282353)
 corner_radius_top_left = 510
 corner_radius_top_right = 510
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1wmab"]
+bg_color = Color(0.27450982, 0, 0.14509805, 1)
 
 [node name="Main" type="Control" unique_id=1346624321]
 layout_mode = 3
@@ -109,21 +113,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Click Here first!"
 
-[node name="Label2" type="Label" parent="Scrollable/Content/Guide" unique_id=824682784]
-custom_minimum_size = Vector2(50, 0)
-layout_mode = 0
-offset_left = 265.0
-offset_top = -400.0
-offset_right = 1015.0
-offset_bottom = -350.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
-text = "Try scrolling up and down, or using the up and down arrow keys"
-horizontal_alignment = 1
-autowrap_mode = 2
-
 [node name="Timer" type="Timer" parent="." unique_id=1293358417]
 wait_time = 10.0
 autostart = true
@@ -164,12 +153,14 @@ script = ExtResource("14_jkdf5")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("13_wsu2k")
 
 [node name="OhzeroButton" type="TextureButton" parent="Ohzero" unique_id=2129415049]
+z_index = 1
 layout_mode = 0
 offset_right = 64.0
 offset_bottom = 64.0
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 texture_normal = ExtResource("4_frkhe")
 texture_pressed = ExtResource("5_1p5hy")
 texture_hover = ExtResource("5_1p5hy")
@@ -177,20 +168,69 @@ texture_disabled = ExtResource("4_frkhe")
 texture_focused = ExtResource("5_1p5hy")
 
 [node name="Panel" type="Panel" parent="Ohzero" unique_id=1491944622]
+self_modulate = Color(1, 0, 1, 1)
 layout_mode = 0
-offset_right = 426.0
-offset_bottom = 129.0
+offset_left = 96.0
+offset_right = 366.0
+offset_bottom = 96.0
 
 [node name="Label" type="Label" parent="Ohzero/Panel" unique_id=1381380088]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 0
-offset_left = 128.0
-offset_top = 3.0
-offset_right = 423.0
-offset_bottom = 130.0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 264.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 16
 text = "Hey! Manager! Over here!"
+autowrap_mode = 2
+
+[node name="Order" type="Button" parent="Ohzero" unique_id=1085242066]
+layout_mode = 0
+offset_left = 366.0
+offset_right = 416.0
+offset_bottom = 96.0
+text = "Order"
+
+[node name="Orders" type="Panel" parent="Ohzero" unique_id=1810118227]
+layout_mode = 0
+offset_left = 415.0
+offset_right = 915.0
+offset_bottom = 283.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1wmab")
+
+[node name="Repair" type="Button" parent="Ohzero/Orders" unique_id=149834566]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 250.0
+text = "Repair Modules"
+
+[node name="Automate" type="Button" parent="Ohzero/Orders" unique_id=125010009]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 200.0
+offset_right = 450.0
+offset_bottom = 250.0
+text = "Automate Fuel"
+
+[node name="Description" type="Label" parent="Ohzero/Orders" unique_id=977353206]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 480.0
+offset_bottom = 186.0
+text = "Repair Modules
+
+Commands all agents that are currently idle to repair damaged modules."
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="SettingsPanel/ExitButton" to="SettingsPanel" method="_on_exit_pressed"]
-[connection signal="pressed" from="Ohzero/OhzeroButton" to="Scrollable" method="_on_ohzero_button_pressed"]
+[connection signal="pressed" from="Ohzero/OhzeroButton" to="Ohzero" method="_on_ohzero_button_pressed"]
+[connection signal="pressed" from="Ohzero/Order" to="Ohzero" method="_on_order_pressed"]

@@ -100,14 +100,15 @@ func ID3_refine_fuel_per_second():
 	var f = fuel_count
 	if subtract_fuel(fuel_count):
 		ID3_data.fuel_spent += f
-		ID3_data.fuel_per_second = pow(ID3_data.fuel_spent,ID3_data.fuel_burn_strength) *  ID3_data.fuel_lines_per_second
+		ID3_data.fuel_per_second = pow(ID3_data.fuel_spent,ID3_data.fuel_burn_strength) *  (ID3_data.fuel_lines_per_second + 1)
+		print(ID3_data.fuel_burn_strength)
 	
 func ID3_refine_fuel_lines_per_second():
 	var f = fuel_lines
 	if subtract_lines(fuel_lines):
 		ID3_data.fuel_lines_spent += f
 		ID3_data.fuel_lines_per_second = pow(ID3_data.fuel_lines_spent,ID3_data.fuel_line_burn_strength)
-		ID3_data.fuel_per_second = pow(ID3_data.fuel_spent,ID3_data.fuel_burn_strength) *  ID3_data.fuel_lines_per_second
+		ID3_data.fuel_per_second = pow(ID3_data.fuel_spent,ID3_data.fuel_burn_strength)
 		
 func ID4_enable_click_multiplier():
 	ID4_data.reset_buffs()

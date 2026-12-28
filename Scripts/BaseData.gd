@@ -1,6 +1,7 @@
 extends Node
 var dict
-var current_position : Vector2 = Vector2(0,-500)
+const MAX_MOD_COUNT = 6
+var current_position : Vector2 = Vector2(0,0)
 var default_cost : Array[float] = [0,50,3600,900000,120000000]
 var slotCoords : Array[Vector2] = [Vector2(360,50),Vector2(360,350),Vector2(0,350),Vector2(720,350),Vector2(360,650)]
 var adj : Array[AdjList]
@@ -40,7 +41,7 @@ func save_data():
 	
 func load_data(dict):
 	var x = dict.get("current_position",Vector2(0,-500))
-	current_position = str_to_var(dict.get("current_position",var_to_str(Vector2(0,-500))))
+	current_position = str_to_var(dict.get("current_position",var_to_str(Vector2(0,0))))
 	var index = 0
 	cost.resize(dict.get("cost_size",default_cost.size()))
 	print(cost.size())

@@ -7,7 +7,7 @@ func setup():
 	super()
 	dialogue_sections["intro_a"] = ["Looks like another crash! Don't worry, this time for sure we'll make it.",
 									"Is your memory intact or should I run the tutorial?"]
-	dialogue_sections["tutorial"] = ["Hooray! This parts my favorite!",
+	dialogue_sections["tutorial"] = ["Hooray! This part's my favorite!",
 									"Starting tutorial diagnostics, press that exit button to continue"]
 	dialogue_sections["intro_c"] = ["Well business as usual then, right?"]
 	dialogue_sections["default_a"] = ["I am Ohzero~. I am the operations manager of this rocket.",

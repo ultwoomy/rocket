@@ -16,10 +16,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 #@ Private Methods
 func _on_settings_pressed() -> void:
 	if settings.visible:
 		settings.hide()
 	else:
 		settings.show()
+
+
+func _on_repair_focus_entered() -> void:
+	pass # Replace with function body.
