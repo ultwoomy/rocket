@@ -9,6 +9,7 @@ const BOTTOM_MIDDLE_SIDE: Vector2 = Vector2(180.0, 300.0)
 const LEFT_MIDDLE_SIDE: Vector2 = Vector2(0.0, 150.0)
 const RIGHT_MIDDLE_SIDE: Vector2 = Vector2(360.0, 150.0)
 
+const FLOOR_PIECE_ENDS_SIZE: Vector2 = Vector2(64.0, 64.0)  # The size of the Left/Right end pieces of the floor
 
 #@ Public Variables
 var interior_room_data: InteriorRoomData
@@ -117,6 +118,8 @@ func _get_units() -> Array[Unit]:
 
 
 func _set_random_unit_position(unit: Unit) -> void:
+	## TODO- L.B: Does this make sense? I think this is a placeholder. The value is 32/2.0 = 16.0
+	##  The end pieces' size is 64x64! With the top stopping at 64 (top-right x val) and the bottom stopping at 0 (bot-left x val)!
 	var unit_width_half: float = unit.width / 2.0
 	
 	var min_x: float = room_panel.position.x + floor.position.x + unit_width_half
@@ -129,3 +132,29 @@ func _set_random_unit_position(unit: Unit) -> void:
 	var y_difference: float = max_y - random_y  # The side pieces' size are equal in width/height.
 	var random_x: float = randf_range(min_x + y_difference, max_x - y_difference)
 	unit.position = Vector2(random_x, random_y)
+
+
+## Returns a random position that is within the area of the floor.
+## A unit_width_half may be provided to prevent a unit's sprite from horizontally leaving the floor area. It is assumed that the Unit object's origin is in the bottom-center of the sprite.
+## (???) If no position can be found with the provided unit_width_half, the center position of the floor area will be returned instead.
+func _get_random_floor_position(unit_width_half: float = 0.0) -> Vector2:
+	const MARGIN: float = 1.0  # Added space to avoid getting a position at the very edge of the room.
+	var offset_x: float = room_panel.position.x + floor.position.x  # The offset is to get the same origin position of the Floor node
+	var offset_y: float = room_panel.position.y + floor.position.y
+	
+	## The floor area is a trapezoid, so the top edge is shorter than the bottom edge.
+	## Therefore, check for y-pos first since x-pos within the floor area is dependent on its value.
+	var top_edge: float = offset_y + MARGIN
+	var bottom_edge: float = offset_y + floor.size.y - MARGIN
+	var random_y: float = randf_range(top_edge, bottom_edge)  # NOTE: The top edge has a y-value that is SMALLER than the bottom edge.
+	
+	## 
+	var slope: float = floor.size.x / floor.size.y  # If y is smaller, then it is more steep. If x is bigger, then it is more gradual.
+	var distance_from_random_y_to_bottom_edge: float = bottom_edge - random_y  # Bottom edge over top edge since bottom edge has the bigger value
+	var inset_x: float = distance_from_random_y_to_bottom_edge * slope
+	
+	var left_edge_at_random_y: float = offset_x + MARGIN + inset_x + unit_width_half
+	var right_edge_at_random_y: float = offset_x + floor.size.x + MARGIN - inset_x - unit_width_half
+	var random_x: float = randf_range(left_edge_at_random_y, right_edge_at_random_y)
+	
+	return Vector2(random_x, random_y)
